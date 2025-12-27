@@ -1,0 +1,214 @@
+@use 'utils/variables' as *;
+
+
+@use 'leyouts/main_section' as *;
+
+body {
+    overflow-x: hidden; /* Забороняє горизонтальний скрол для всього сайту */
+    width: 100%;
+}
+
+.light__bg{
+    background-color: var(--color-main-light);
+}
+
+.nonbg{
+    background-color: #fff;
+}
+
+.wrapper{   
+    width: 1300px;
+    margin: 0 auto;
+}
+
+.header{       
+        
+        .header__section{
+            display: flex;
+            height: 80px;
+            justify-content: space-between; 
+            align-items: center; 
+            
+            .header__section__first{
+                display: flex;
+                gap: 5px;
+                justify-content: space-between;
+
+                .header__section__first__par{
+                    font-size: 18px;
+                }
+            }
+
+            .header__section__second{
+
+                .header__section__second__nav{
+                    display: flex;
+                    gap: 75px;
+
+                    .header__section__second__nav__item{
+                        position: relative;
+                        cursor: pointer;
+                        color: var(--color-main-par);
+                        font-size: 20px;
+                        text-decoration: none;
+                        transition: color 0.3s ease;
+                    }
+
+                    .header__section__second__nav__item:hover{
+                        color: var(--color-main-dark);
+                    }
+
+                    .header__section__second__nav__item::after{
+                        content: "";
+                        position: absolute;
+                        left: 50%;
+                        bottom: -5px;
+                        transform: translateX(-50%);
+                        width: 0;
+                        height: 3px;
+                        background-color: var(--color-main-dark);
+                        transition: width 0.3s ease;
+                    }
+
+                    .header__section__second__nav__item:hover::after{
+                        width: 100%;
+                    }
+                }
+            }
+
+            .header__section__third{
+                display: flex;
+                gap: 15px;
+                
+
+                .header__section__third__btn{
+                    height: 45px;
+                    background: none;
+                }
+
+                .header__section__third__btn:first-child{
+                    border-radius: 20px;
+                    padding: 10px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border: 2px solid var(--color-main-dark);
+                    font-size: 17px;
+                    color: darkgreen;
+                }
+
+                .header__section__third__btn:last-child{
+                    border-radius: 20px;
+                    border: none;
+                    background-color: var(--color-main-dark);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: azure;
+                    font-size: 18px;
+                    width: 150px;
+                }
+            }
+        }
+}  
+
+
+.main__section {
+height: 480px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+background-color: var(--color-main-light);
+
+    .main__section__item {
+    justify-content: center;
+        
+        .main__section__item__title {
+            font-size: 80px;
+            font-weight: 600;
+            max-width: 600px;
+        }
+
+        .main__section__item__par {
+            margin-top: 10px;
+            font-size: 27px;
+            color: var(--color-main-par);
+        }
+
+        .main__section__item__btn {
+            margin-top: 30px;
+            width: 250px;
+            height: 60px;
+            border-radius: 30px;
+            color: azure;
+            font-size: 24px;
+            border: none;
+            background-color: var(--color-main-dark);
+        }
+    }
+
+    .main__section__item__img{
+        position: relative; /* Це важливо, щоб абсолютні елементи були всередині цього блоку */
+        width: 500px; /* Або ваша ширина */
+        height: 500px; /* Або ваша висота */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .main__section__item__img__shelf {
+            position: relative;
+            z-index: 2; /* Шафа має бути зверху */
+            width: 900px;
+            height: 450px; /* Налаштуйте розмір під себе */
+        }
+
+        .main__section__item__img__blob{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 1; /* Клякса має бути знизу */
+            width: 130%; /* Розмір плями */
+               /* Центруємо пляму початково */
+            transform: translate(-50%, -50%);
+        /* Змінюємо назву анімації та час (можна погратися з часом, 6s-8s виглядає добре) */
+            animation: jellyWave 8s ease-in-out infinite;
+        /* ВАЖЛИВО: Додаємо це, щоб краї не виглядали "пиксельними" при трансформації */
+            will-change: transform;
+        }
+
+        @keyframes jellyWave {
+            0%, 100% {
+                /* Базова позиція: стоїть рівно по центру, масштаб 1:1, без повороту */
+                transform: translate(-50%, -50%) scale(1, 1) rotate(0deg);
+            }
+            25% {
+                /* Трохи "розплющуємо" по горизонталі (1.05) і стискаємо по вертикалі (0.95)
+                Додаємо мікро-поворот (-2deg) для органічності */
+                transform: translate(-50%, -50%) scale(1.06, 0.94) rotate(-2deg);
+            }
+            50% {
+                /* Повертаємо майже до норми, але трохи змінюємо кут */
+                transform: translate(-50%, -50%) scale(1.01, 1.01) rotate(1deg);
+            }
+            75% {
+                /* Тепер навпаки: стискаємо по горизонталі (0.95) і витягуємо вгору (1.05)
+                Поворот в інший бік (2deg) */
+                transform: translate(-50%, -50%) scale(0.94, 1.06) rotate(2deg);
+            }
+        }
+    }
+}
+
+
+.main__section__comments{
+
+    .main__section__comments__title{
+
+    }
+
+    .main__section__comments__item{
+        
+    }
+}
+    
+
