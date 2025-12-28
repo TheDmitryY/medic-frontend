@@ -1,128 +1,137 @@
-@use 'utils/variables' as *;
+@use "utils/variables" as *;
 
+@use "leyouts/main_section" as *;
 
-@use 'leyouts/main_section' as *;
+@use "utils/reset" as *;
 
 body {
-    overflow-x: hidden; /* Забороняє горизонтальний скрол для всього сайту */
+    overflow-x: hidden;
     width: 100%;
 }
 
-.light__bg{
+.light__bg {
     background-color: var(--color-main-light);
 }
 
-.nonbg{
+.nonbg {
     background-color: #fff;
 }
 
-.wrapper{   
+.wrapper {
     width: 1300px;
     margin: 0 auto;
 }
 
-.header{       
-        
-        .header__section{
+// HEADER
+
+.header {
+
+    .header__section {
+        display: flex;
+        height: 80px;
+        justify-content: space-between;
+        align-items: center;
+
+        .header__section__first {
             display: flex;
-            height: 80px;
-            justify-content: space-between; 
-            align-items: center; 
-            
-            .header__section__first{
-                display: flex;
-                gap: 5px;
-                justify-content: space-between;
+            gap: 5px;
+            justify-content: space-between;
+            align-items: center;
 
-                .header__section__first__par{
-                    font-size: 18px;
-                }
+            .header__section__first__logo{
+                width: 100px;
+                height: 100px;
             }
 
-            .header__section__second{
-
-                .header__section__second__nav{
-                    display: flex;
-                    gap: 75px;
-
-                    .header__section__second__nav__item{
-                        position: relative;
-                        cursor: pointer;
-                        color: var(--color-main-par);
-                        font-size: 20px;
-                        text-decoration: none;
-                        transition: color 0.3s ease;
-                    }
-
-                    .header__section__second__nav__item:hover{
-                        color: var(--color-main-dark);
-                    }
-
-                    .header__section__second__nav__item::after{
-                        content: "";
-                        position: absolute;
-                        left: 50%;
-                        bottom: -5px;
-                        transform: translateX(-50%);
-                        width: 0;
-                        height: 3px;
-                        background-color: var(--color-main-dark);
-                        transition: width 0.3s ease;
-                    }
-
-                    .header__section__second__nav__item:hover::after{
-                        width: 100%;
-                    }
-                }
+            .header__section__first__par {
+                font-size: 18px;
             }
+        }
+        
+        .header__section__second {
 
-            .header__section__third{
+            .header__section__second__nav {
                 display: flex;
-                gap: 15px;
-                
+                gap: 75px;
 
-                .header__section__third__btn{
-                    height: 45px;
-                    background: none;
+                .header__section__second__nav__item {
+                    position: relative;
+                    cursor: pointer;
+                    color: var(--color-main-par);
+                    font-size: 20px;
+                    text-decoration: none;
+                    transition: color 0.3s ease;
                 }
 
-                .header__section__third__btn:first-child{
-                    border-radius: 20px;
-                    padding: 10px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    border: 2px solid var(--color-main-dark);
-                    font-size: 17px;
-                    color: darkgreen;
+                .header__section__second__nav__item:hover {
+                    color: var(--color-main-dark);
                 }
 
-                .header__section__third__btn:last-child{
-                    border-radius: 20px;
-                    border: none;
+                .header__section__second__nav__item::after {
+                    content: "";
+                    position: absolute;
+                    left: 50%;
+                    bottom: -5px;
+                    transform: translateX(-50%);
+                    width: 0;
+                    height: 3px;
                     background-color: var(--color-main-dark);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: azure;
-                    font-size: 18px;
-                    width: 150px;
+                    transition: width 0.3s ease;
+                }
+
+                .header__section__second__nav__item:hover::after {
+                    width: 100%;
                 }
             }
         }
-}  
 
+        .header__section__third {
+            display: flex;
+            gap: 15px;
+
+            .header__section__third__btn {
+                height: 45px;
+                background: none;
+            }
+
+            .header__section__third__btn:first-child {
+                border-radius: 20px;
+                padding: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 2px solid var(--color-main-dark);
+                font-size: 17px;
+                color: darkgreen;
+            }
+
+            .header__section__third__btn:last-child {
+                border-radius: 20px;
+                border: none;
+                background-color: var(--color-main-dark);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: azure;
+                font-size: 18px;
+                width: 150px;
+            }
+        }
+    }
+}
+
+// MAIN
 
 .main__section {
-height: 480px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-background-color: var(--color-main-light);
+    height: 480px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-main-light);
 
     .main__section__item {
-    justify-content: center;
-        
+        justify-content: center;
+
         .main__section__item__title {
             font-size: 80px;
             font-weight: 600;
@@ -147,52 +156,44 @@ background-color: var(--color-main-light);
         }
     }
 
-    .main__section__item__img{
-        position: relative; /* Це важливо, щоб абсолютні елементи були всередині цього блоку */
-        width: 500px; /* Або ваша ширина */
-        height: 500px; /* Або ваша висота */
+    .main__section__item__img {
+        position: relative; 
+        width: 500px;
+        height: 500px;
         display: flex;
         justify-content: center;
         align-items: center;
 
         .main__section__item__img__shelf {
             position: relative;
-            z-index: 2; /* Шафа має бути зверху */
+            z-index: 2; 
             width: 900px;
-            height: 450px; /* Налаштуйте розмір під себе */
+            height: 450px;
         }
 
-        .main__section__item__img__blob{
+        .main__section__item__img__blob {
             position: absolute;
             top: 50%;
             left: 50%;
-            z-index: 1; /* Клякса має бути знизу */
-            width: 130%; /* Розмір плями */
-               /* Центруємо пляму початково */
+            z-index: 1; 
+            width: 130%;
             transform: translate(-50%, -50%);
-        /* Змінюємо назву анімації та час (можна погратися з часом, 6s-8s виглядає добре) */
             animation: jellyWave 8s ease-in-out infinite;
-        /* ВАЖЛИВО: Додаємо це, щоб краї не виглядали "пиксельними" при трансформації */
             will-change: transform;
         }
 
         @keyframes jellyWave {
-            0%, 100% {
-                /* Базова позиція: стоїть рівно по центру, масштаб 1:1, без повороту */
+            0%,
+            100% {
                 transform: translate(-50%, -50%) scale(1, 1) rotate(0deg);
             }
             25% {
-                /* Трохи "розплющуємо" по горизонталі (1.05) і стискаємо по вертикалі (0.95)
-                Додаємо мікро-поворот (-2deg) для органічності */
                 transform: translate(-50%, -50%) scale(1.06, 0.94) rotate(-2deg);
             }
             50% {
-                /* Повертаємо майже до норми, але трохи змінюємо кут */
                 transform: translate(-50%, -50%) scale(1.01, 1.01) rotate(1deg);
             }
             75% {
-                /* Тепер навпаки: стискаємо по горизонталі (0.95) і витягуємо вгору (1.05)
-                Поворот в інший бік (2deg) */
                 transform: translate(-50%, -50%) scale(0.94, 1.06) rotate(2deg);
             }
         }
@@ -200,35 +201,102 @@ background-color: var(--color-main-light);
 }
 
 
-.main__section__comments{
+.functional__section__title {
+    display: flex;
+    margin: 50px 0 80px 0;
+    font-size: 40px;
+    justify-content: center;
+}
+.functional__section__component__title {
+    margin: 10px 0 5px 0;
+
     
+}
+.functional__section {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-evenly;
+}
+.functional__section__component__deskription {
+  width: 250px;
+}
+.functional__section__component__item {
+  background-color: #d4ebe1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 15px;
+  width: 60px;
+  height: 60px;
+}
+.main__section__comments {
+  margin-bottom: 60px;
+  .main__section__comments__title {
+    padding: 80px 0 50px 0;
+    font-size: 34px;
+    font-weight: 600;
+    text-align: center;
+  }
 
-    .main__section__comments__title{
-        padding: 80px 0 50px 0;
-        font-size: 34px;
-        font-weight: 600;
-        text-align: center;
+  .main__section__comments__item__box {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    .main__section__comments__item {
+      width: 350px;
+
+      .main__section__comments__item__article {
+        border-radius: 13px;
+        background-color: var(--color-main-light);
+
+        .main__section__comments__item__article__par {
+          padding: 15px;
+          line-height: normal;
+        }
+      }
     }
+  }
+}
 
-    .main__section__comments__item__box{
+// FOOTER
+
+.footer {
+    background-color: var(--color-footer);
+    width: 100%;
+    height: 100%;
+    padding: 50px;
+
+    .footer__section {
         display: flex;
-        flex-direction: row;
-        justify-content: space-between;
+        justify-content: space-evenly;
+        align-items: flex-start;
 
-        .main__section__comments__item{
-            width: 350px;
-        
-            .main__section__comments__item__article{
-                border-radius: 13px;
-                background-color: var(--color-main-light);
+        .footer__section__items {
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
 
-                .main__section__comments__item__article__par{
-                    padding: 15px;
-                    line-height: normal;
-                }
+            .footer__section__items__sosual {
+                display: flex;
+                flex-direction: row;
             }
         }
-    } 
+    }  
+    .line {
+        width: 100%;
+        height: 2px;
+        background-color: var(--color-main-midl);
+        margin: 20px 0 10px 0;
+    }
+    .line__items {
+        display: flex;
+        justify-content: space-between;
+    }
 }
-    
+
+
+
 
