@@ -2,11 +2,14 @@
 
 @use "leyouts/main_section" as *;
 
-@use "utils/reset" as *;
+// @use "utils/reset" as *;
+
+// @import "utils/fonts";
 
 body {
     overflow-x: hidden;
     width: 100%;
+    // font-family: 'Inter';
 }
 
 .light__bg {
@@ -39,12 +42,12 @@ body {
             align-items: center;
 
             .header__section__first__logo{
-                width: 100px;
-                height: 100px;
+                width: 30px;
+                height: 30px;
             }
 
             .header__section__first__par {
-                font-size: 18px;
+                font-size: 25px;
             }
         }
         
@@ -96,6 +99,7 @@ body {
 
             .header__section__third__btn:first-child {
                 border-radius: 20px;
+                cursor: pointer;
                 padding: 10px;
                 display: flex;
                 align-items: center;
@@ -107,6 +111,7 @@ body {
 
             .header__section__third__btn:last-child {
                 border-radius: 20px;
+                cursor: pointer;
                 border: none;
                 background-color: var(--color-main-dark);
                 display: flex;
@@ -136,6 +141,7 @@ body {
             font-size: 80px;
             font-weight: 600;
             max-width: 600px;
+            font-family: 'Inter';
         }
 
         .main__section__item__par {
@@ -232,6 +238,11 @@ body {
         }
     }
 }
+
+
+
+
+
 .functional__section__component__deskription {
   width: 250px;
 }

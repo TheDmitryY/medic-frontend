@@ -1,4 +1,3 @@
-@charset "UTF-8";
 :root {
   --color-word: #000200;
   --color-main-light: #EDFAF3;
@@ -9,7 +8,7 @@
 }
 
 body {
-  overflow-x: hidden; /* Забороняє горизонтальний скрол для всього сайту */
+  overflow-x: hidden;
   width: 100%;
 }
 
@@ -46,9 +45,16 @@ body {
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.header .header__section .header__section__first .header__section__first__logo {
+  width: 30px;
+  height: 30px;
 }
 .header .header__section .header__section__first .header__section__first__par {
-  font-size: 18px;
+  font-size: 25px;
 }
 .header .header__section .header__section__second .header__section__second__nav {
   display: -webkit-box;
@@ -96,6 +102,7 @@ body {
 }
 .header .header__section .header__section__third .header__section__third__btn:first-child {
   border-radius: 20px;
+  cursor: pointer;
   padding: 10px;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -112,6 +119,7 @@ body {
 }
 .header .header__section .header__section__third .header__section__third__btn:last-child {
   border-radius: 20px;
+  cursor: pointer;
   border: none;
   background-color: var(--color-main-dark);
   display: -webkit-box;
@@ -150,6 +158,7 @@ body {
   font-size: 80px;
   font-weight: 600;
   max-width: 600px;
+  font-family: "Inter";
 }
 .main__section .main__section__item .main__section__item__par {
   margin-top: 10px;
@@ -167,9 +176,9 @@ body {
   background-color: var(--color-main-dark);
 }
 .main__section .main__section__item__img {
-  position: relative; /* Це важливо, щоб абсолютні елементи були всередині цього блоку */
-  width: 500px; /* Або ваша ширина */
-  height: 500px; /* Або ваша висота */
+  position: relative;
+  width: 500px;
+  height: 500px;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -182,74 +191,107 @@ body {
 }
 .main__section .main__section__item__img .main__section__item__img__shelf {
   position: relative;
-  z-index: 2; /* Шафа має бути зверху */
+  z-index: 2;
   width: 900px;
-  height: 450px; /* Налаштуйте розмір під себе */
+  height: 450px;
 }
 .main__section .main__section__item__img .main__section__item__img__blob {
   position: absolute;
   top: 50%;
   left: 50%;
-  z-index: 1; /* Клякса має бути знизу */
-  width: 130%; /* Розмір плями */
-  /* Центруємо пляму початково */
+  z-index: 1;
+  width: 130%;
   -webkit-transform: translate(-50%, -50%);
           transform: translate(-50%, -50%);
-  /* Змінюємо назву анімації та час (можна погратися з часом, 6s-8s виглядає добре) */
   -webkit-animation: jellyWave 8s ease-in-out infinite;
           animation: jellyWave 8s ease-in-out infinite;
-  /* ВАЖЛИВО: Додаємо це, щоб краї не виглядали "пиксельними" при трансформації */
   will-change: transform;
 }
 @-webkit-keyframes jellyWave {
   0%, 100% {
-    /* Базова позиція: стоїть рівно по центру, масштаб 1:1, без повороту */
     -webkit-transform: translate(-50%, -50%) scale(1, 1) rotate(0deg);
             transform: translate(-50%, -50%) scale(1, 1) rotate(0deg);
   }
   25% {
-    /* Трохи "розплющуємо" по горизонталі (1.05) і стискаємо по вертикалі (0.95)
-    Додаємо мікро-поворот (-2deg) для органічності */
     -webkit-transform: translate(-50%, -50%) scale(1.06, 0.94) rotate(-2deg);
             transform: translate(-50%, -50%) scale(1.06, 0.94) rotate(-2deg);
   }
   50% {
-    /* Повертаємо майже до норми, але трохи змінюємо кут */
     -webkit-transform: translate(-50%, -50%) scale(1.01, 1.01) rotate(1deg);
             transform: translate(-50%, -50%) scale(1.01, 1.01) rotate(1deg);
   }
   75% {
-    /* Тепер навпаки: стискаємо по горизонталі (0.95) і витягуємо вгору (1.05)
-    Поворот в інший бік (2deg) */
     -webkit-transform: translate(-50%, -50%) scale(0.94, 1.06) rotate(2deg);
             transform: translate(-50%, -50%) scale(0.94, 1.06) rotate(2deg);
   }
 }
 @keyframes jellyWave {
   0%, 100% {
-    /* Базова позиція: стоїть рівно по центру, масштаб 1:1, без повороту */
     -webkit-transform: translate(-50%, -50%) scale(1, 1) rotate(0deg);
             transform: translate(-50%, -50%) scale(1, 1) rotate(0deg);
   }
   25% {
-    /* Трохи "розплющуємо" по горизонталі (1.05) і стискаємо по вертикалі (0.95)
-    Додаємо мікро-поворот (-2deg) для органічності */
     -webkit-transform: translate(-50%, -50%) scale(1.06, 0.94) rotate(-2deg);
             transform: translate(-50%, -50%) scale(1.06, 0.94) rotate(-2deg);
   }
   50% {
-    /* Повертаємо майже до норми, але трохи змінюємо кут */
     -webkit-transform: translate(-50%, -50%) scale(1.01, 1.01) rotate(1deg);
             transform: translate(-50%, -50%) scale(1.01, 1.01) rotate(1deg);
   }
   75% {
-    /* Тепер навпаки: стискаємо по горизонталі (0.95) і витягуємо вгору (1.05)
-    Поворот в інший бік (2deg) */
     -webkit-transform: translate(-50%, -50%) scale(0.94, 1.06) rotate(2deg);
             transform: translate(-50%, -50%) scale(0.94, 1.06) rotate(2deg);
   }
 }
 
+.functional__section__title {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  margin: 50px 0 80px 0;
+  font-size: 40px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+
+.functional__section__component__title {
+  margin: 10px 0 5px 0;
+}
+
+.functional__section {
+  width: 100%;
+  height: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: space-evenly;
+      -ms-flex-pack: space-evenly;
+          justify-content: space-evenly;
+}
+.functional__section .functional__section__component .functional__section__component__item {
+  background-color: #d4ebe1;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 15px;
+  width: 60px;
+  height: 60px;
+}
+
+.functional__section__component__deskription {
+  width: 250px;
+}
+
+.main__section__comments {
+  margin-bottom: 60px;
+}
 .main__section__comments .main__section__comments__title {
   padding: 80px 0 50px 0;
   font-size: 34px;
@@ -278,4 +320,58 @@ body {
 .main__section__comments .main__section__comments__item__box .main__section__comments__item .main__section__comments__item__article .main__section__comments__item__article__par {
   padding: 15px;
   line-height: normal;
+}
+
+.footer {
+  background-color: var(--color-footer);
+  width: 100%;
+  height: 100%;
+  padding: 50px;
+}
+.footer .footer__section {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: space-evenly;
+      -ms-flex-pack: space-evenly;
+          justify-content: space-evenly;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+.footer .footer__section .footer__section__items {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 10px;
+}
+.footer .footer__section .footer__section__items .footer__section__items__sosual {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+}
+.footer .line {
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-main-midl);
+  margin: 20px 0 10px 0;
+}
+.footer .line__items {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
 }
