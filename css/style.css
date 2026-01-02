@@ -166,8 +166,8 @@ body {
   font-family: "Inter";
 }
 .main__section .main__section__item .main__section__item__par {
-  margin-top: 10px;
-  font-size: 27px;
+  margin-top: 15px;
+  font-size: 25px;
   color: var(--color-main-par);
 }
 .main__section .main__section__item .main__section__item__btn {
@@ -178,6 +178,7 @@ body {
   color: azure;
   font-size: 24px;
   border: none;
+  cursor: pointer;
   background-color: var(--color-main-dark);
 }
 .main__section .main__section__item__img {

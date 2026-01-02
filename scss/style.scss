@@ -149,8 +149,8 @@ body {
         }
 
         .main__section__item__par {
-            margin-top: 10px;
-            font-size: 27px;
+            margin-top: 15px;
+            font-size: 25px;
             color: var(--color-main-par);
         }
 
@@ -162,6 +162,7 @@ body {
             color: azure;
             font-size: 24px;
             border: none;
+            cursor: pointer;
             background-color: var(--color-main-dark);
         }
     }
