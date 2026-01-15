@@ -3,10 +3,8 @@
     height: calc(100vh - 80px);
     display: flex;
     justify-content: center;
-    gap: 120px;
     align-items: center;
-    align-content: center;
-    // border: 1px solid black;
+    gap: 120px;
     background-color: var(--color-main-light);
 
     @media screen and (max-width: 1200px) {
@@ -28,7 +26,6 @@
             max-width: 700px;
             line-height: 90px;
             font-family: 'Inter';
-            margin-top: 100px;
               @media screen and (max-width:850px) {
       font-size: 60px;
     }

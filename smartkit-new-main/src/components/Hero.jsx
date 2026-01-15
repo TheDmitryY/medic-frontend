@@ -9,7 +9,7 @@ const Hero = () => {
     <section className="main__section padings">
       <div className="main__section__item">
         <h1 className="main__section__item__title">
-          Medicine Expiry & Distribution Inventory Control
+          Medication Electronic Data & Intake Control
         </h1>
         <p className="main__section__item__par">
           Контроль інвентаризації, розподілу та термінів придатності ліків.
